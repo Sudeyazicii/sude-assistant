@@ -1,9 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { SafeAreaView, StyleSheet, StatusBar, ActivityIndicator, Alert, Platform } from 'react-native';
+import { SafeAreaView, StyleSheet, StatusBar, ActivityIndicator, Alert, Platform, View } from 'react-native';
 import SDUIRenderer, { SDUISchema } from '../engine/sdui-engine';
 import localSchema from '../../assets/ui-schema.json';
 import { performSearch } from '../services/search-service';
 import Voice, { SpeechResultsEvent, SpeechErrorEvent } from '@react-native-voice/voice';
+import { useTheme } from '../context/ThemeContext';
 
 export default function ChatScreen() {
   const [schema, setSchema] = useState<SDUISchema | null>(null);
@@ -11,6 +12,7 @@ export default function ChatScreen() {
   const [isListening, setIsListening] = useState(false);
   const [voiceText, setVoiceText] = useState('');
   const recognition = useRef<any>(null);
+  const { colors, theme } = useTheme();
 
   useEffect(() => {
     if (Platform.OS === 'web') {
@@ -152,8 +154,11 @@ export default function ChatScreen() {
     setSchema({ ...schema, layout: searchLayout });
 
     let assistantResponseText = "";
+    let searchResults: any[] | undefined;
     try {
-      assistantResponseText = await performSearch(text);
+      const response = await performSearch(text);
+      assistantResponseText = response.text;
+      searchResults = response.results;
     } catch (error) {
       assistantResponseText = "Sistemsel bir hata nedeniyle internete erişemiyorum.";
     }
@@ -164,7 +169,8 @@ export default function ChatScreen() {
       text: assistantResponseText,
       sender: 'system',
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-      canSave: true // New flag for save button
+      results: searchResults, // Pass structured results
+      canSave: true
     };
 
     finalLayout[messageListIndex] = {
@@ -176,15 +182,15 @@ export default function ChatScreen() {
 
   if (loading && !schema) {
     return (
-      <SafeAreaView style={styles.center}>
-        <ActivityIndicator size="large" color="#1A73E8" />
+      <SafeAreaView style={[styles.center, { backgroundColor: colors.background }]}>
+        <ActivityIndicator size="large" color={colors.primary} />
       </SafeAreaView>
     );
   }
 
   return (
-    <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="dark-content" />
+    <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
+      <StatusBar barStyle={theme === 'light' ? "dark-content" : "light-content"} />
       {schema && (
         <SDUIRenderer 
           schema={schema} 
@@ -204,7 +210,6 @@ export default function ChatScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
   },
   center: {
     flex: 1,

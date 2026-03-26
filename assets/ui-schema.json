@@ -1,7 +1,7 @@
 {
   "screen": "SUDE Chat Ana Ekranı",
   "theme": {
-    "primaryColor": "#1A73E8",
+    "primaryColor": "#2c3e50",
     "backgroundColor": "#F8F9FA",
     "textColor": "#202124"
   },
@@ -9,9 +9,9 @@
     {
       "type": "Header",
       "props": {
-        "title": "SUDE Asistan",
+        "title": "SUDE V2",
         "showBackButton": true,
-        "backgroundColor": "#1A73E8",
+        "backgroundColor": "#2c3e50",
         "textColor": "#FFFFFF"
       }
     },

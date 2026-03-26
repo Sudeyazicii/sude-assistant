@@ -30,8 +30,8 @@
       [
         "@react-native-voice/voice",
         {
-          "microphonePermission": "NAIM'in sesinizi metne dönüştürebilmesi için mikrofona erişmesi gerekiyor.",
-          "speechRecognitionPermission": "NAIM'in ses tanıma özelliğini kullanması için izin verin."
+          "microphonePermission": "SUDE V2'nin sesinizi metne dönüştürebilmesi için mikrofona erişmesi gerekiyor.",
+          "speechRecognitionPermission": "SUDE V2'nin ses tanıma özelliğini kullanması için izin verin."
         }
       ]
     ]

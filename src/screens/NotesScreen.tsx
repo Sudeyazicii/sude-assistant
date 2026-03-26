@@ -1,8 +1,11 @@
 import React, { useState, useCallback } from 'react';
-import { View, Text, FlatList, StyleSheet, TouchableOpacity, SafeAreaView, TextInput, Alert, Clipboard } from 'react-native';
+import { View, Text, FlatList, StyleSheet, TouchableOpacity, SafeAreaView, TextInput, Alert, Clipboard, Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect } from '@react-navigation/native';
+import { useTheme } from '../context/ThemeContext';
+import Header from '../components/Header';
+import { CustomAlert } from '../components/CustomAlert';
 
 interface Note {
   id: string;
@@ -13,47 +16,94 @@ interface Note {
 export default function NotesScreen() {
   const [notes, setNotes] = useState<Note[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
+  const [alertVisible, setAlertVisible] = useState(false);
+  const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
+  const { colors, theme } = useTheme();
 
   const loadNotes = async () => {
     try {
       const savedNotes = await AsyncStorage.getItem('sude_notes');
       if (savedNotes) {
-        setNotes(JSON.parse(savedNotes).reverse()); // Newest first
+        setNotes(JSON.parse(savedNotes).reverse());
       }
     } catch (error) {
       console.error('Failed to load notes:', error);
     }
   };
 
-  // Reload notes every time the screen comes into focus
   useFocusEffect(
     useCallback(() => {
       loadNotes();
     }, [])
   );
 
-  const deleteNote = async (id: string) => {
-    Alert.alert(
-      'Notu Sil',
-      'Bu notu silmek istediğinizden emin misiniz?',
-      [
-        { text: 'İptal', style: 'cancel' },
-        { 
-          text: 'Sil', 
-          style: 'destructive',
-          onPress: async () => {
-            const updatedNotes = notes.filter(n => n.id !== id);
-            setNotes(updatedNotes);
-            await AsyncStorage.setItem('sude_notes', JSON.stringify(updatedNotes.reverse()));
-          }
-        },
-      ]
-    );
+  const generateReport = async () => {
+    const timestamp = new Date().toLocaleString('tr-TR');
+    const reportText = `# SUDE Sistem Raporu 📊
+**Oluşturulma Tarihi:** ${timestamp}
+
+## 🏗️ Mimari (Architecture)
+- **Model:** Server-Driven UI (SDUI) Mapper
+- **Engine:** Dynamic Component Renderer
+
+## 🛠️ Kullanılan Teknolojiler
+- **Search:** Serper API (Live Web Data)
+- **Voice:** @react-native-voice/voice (Voice-to-Text)
+- **Storage:** AsyncStorage Persistence
+- **UI:** Custom Theme Context (Dark/Light Mode)
+
+## 📊 Not İstatistikleri
+- **Toplam Kayıtlı Not:** ${notes.length}
+- **Son Güncelleme:** ${notes.length > 0 ? notes[0].timestamp : 'Henüz not yok'}
+
+---
+*Bu rapor SUDE V2 tarafından otomatik oluşturulmuştur.*`;
+
+    try {
+      const existingReports = await AsyncStorage.getItem('sude_reports');
+      const reports = existingReports ? JSON.parse(existingReports) : [];
+      
+      const newReport: Note = {
+        id: Date.now().toString(),
+        text: reportText,
+        timestamp: timestamp,
+      };
+      
+      const updatedReports = [newReport, ...reports];
+      await AsyncStorage.setItem('sude_reports', JSON.stringify(updatedReports));
+      
+      Alert.alert('Başarılı', 'Sistem raporu oluşturuldu! Artık "Raporlar" sekmesinden erişebilirsin. ✅');
+    } catch (error) {
+      Alert.alert('Hata', 'Rapor oluşturulamadı.');
+    }
+  };
+
+  const deleteNote = (id: string) => {
+    setPendingDeleteId(id);
+    setAlertVisible(true);
+  };
+
+  const confirmDelete = async () => {
+    if (!pendingDeleteId) return;
+    try {
+      const saved = await AsyncStorage.getItem('sude_notes');
+      if (saved) {
+        const chronological = JSON.parse(saved);
+        const filtered = chronological.filter((n: Note) => n.id !== pendingDeleteId);
+        await AsyncStorage.setItem('sude_notes', JSON.stringify(filtered));
+        setNotes([...filtered].reverse());
+      }
+    } catch (error) {
+      console.error('Delete error:', error);
+    } finally {
+      setAlertVisible(false);
+      setPendingDeleteId(null);
+    }
   };
 
   const copyToClipboard = (text: string) => {
     Clipboard.setString(text);
-    Alert.alert('Başarılı', 'Pano kopyalandı!');
+    Alert.alert('Başarılı', 'Pano kopyalandı! ✅');
   };
 
   const filteredNotes = notes.filter(note => 
@@ -61,33 +111,50 @@ export default function NotesScreen() {
   );
 
   const renderNote = ({ item }: { item: Note }) => (
-    <View style={styles.noteCard}>
-      <View style={styles.noteHeader}>
-        <Text style={styles.noteTimestamp}>{item.timestamp}</Text>
+    <View style={[styles.noteCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+      <View style={[styles.noteHeader, { borderBottomColor: colors.border }]}>
+        <Text style={[styles.noteTimestamp, { color: colors.textSecondary }]}>{item.timestamp}</Text>
         <View style={styles.actionButtons}>
-          <TouchableOpacity onPress={() => copyToClipboard(item.text)} style={styles.iconButton}>
-            <Ionicons name="copy-outline" size={20} color="#1A73E8" />
+          <TouchableOpacity 
+            onPress={() => copyToClipboard(item.text)} 
+            style={styles.iconButton}
+            hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+          >
+            <Ionicons name="copy-outline" size={22} color={colors.primary} />
           </TouchableOpacity>
-          <TouchableOpacity onPress={() => deleteNote(item.id)} style={styles.iconButton}>
-            <Ionicons name="trash-outline" size={20} color="#FF3B30" />
+          <TouchableOpacity 
+            onPress={() => deleteNote(item.id)} 
+            style={styles.iconButton}
+            hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+          >
+            <Ionicons name="trash-outline" size={22} color={colors.error} />
           </TouchableOpacity>
         </View>
       </View>
-      <Text style={styles.noteText}>{item.text}</Text>
+      <Text style={[styles.noteText, { color: colors.text }]}>{item.text}</Text>
     </View>
   );
 
   return (
-    <SafeAreaView style={styles.container}>
-      <View style={styles.header}>
-        <Text style={styles.headerTitle}>Notlarım</Text>
-      </View>
+    <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
+      <Header title="Notlarım" />
       
-      <View style={styles.searchContainer}>
-        <Ionicons name="search" size={20} color="#9AA0A6" style={styles.searchIcon} />
+      <View style={styles.topActions}>
+        <TouchableOpacity 
+          style={[styles.reportButton, { backgroundColor: colors.primary }]} 
+          onPress={generateReport}
+        >
+          <Ionicons name="document-text" size={18} color="#FFFFFF" />
+          <Text style={styles.reportButtonText}>Teknik Rapor Oluştur</Text>
+        </TouchableOpacity>
+      </View>
+
+      <View style={[styles.searchContainer, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+        <Ionicons name="search" size={20} color={colors.textSecondary} style={styles.searchIcon} />
         <TextInput
-          style={styles.searchInput}
+          style={[styles.searchInput, { color: colors.text }]}
           placeholder="Notlarda ara..."
+          placeholderTextColor={colors.textSecondary}
           value={searchQuery}
           onChangeText={setSearchQuery}
         />
@@ -95,8 +162,8 @@ export default function NotesScreen() {
 
       {filteredNotes.length === 0 ? (
         <View style={styles.emptyContainer}>
-          <Ionicons name="document-text-outline" size={64} color="#E0E0E0" />
-          <Text style={styles.emptyText}>
+          <Ionicons name="document-text-outline" size={64} color={colors.border} />
+          <Text style={[styles.emptyText, { color: colors.textSecondary }]}>
             {searchQuery ? 'Sonuç bulunamadı.' : 'Henüz kaydedilmiş bir notun yok.'}
           </Text>
         </View>
@@ -108,6 +175,14 @@ export default function NotesScreen() {
           contentContainerStyle={styles.listContent}
         />
       )}
+
+      <CustomAlert
+        visible={alertVisible}
+        title="Notu Sil 🗑️"
+        message="Bu notu kalıcı olarak silmek istediğinizden emin misiniz?"
+        onConfirm={confirmDelete}
+        onCancel={() => setAlertVisible(false)}
+      />
     </SafeAreaView>
   );
 }
@@ -115,28 +190,36 @@ export default function NotesScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F8F9FA',
   },
-  header: {
-    padding: 20,
-    backgroundColor: '#FFFFFF',
-    borderBottomWidth: 1,
-    borderBottomColor: '#E0E0E0',
+  topActions: {
+    padding: 16,
+    paddingBottom: 0,
+    alignItems: 'flex-end',
   },
-  headerTitle: {
-    fontSize: 24,
+  reportButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 15,
+    paddingVertical: 10,
+    borderRadius: 8,
+    elevation: 2,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.2,
+    shadowRadius: 2,
+  },
+  reportButtonText: {
+    color: '#FFFFFF',
     fontWeight: 'bold',
-    color: '#202124',
+    marginLeft: 8,
   },
   searchContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
     margin: 16,
     paddingHorizontal: 12,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#E0E0E0',
   },
   searchIcon: {
     marginRight: 8,
@@ -145,17 +228,16 @@ const styles = StyleSheet.create({
     flex: 1,
     height: 44,
     fontSize: 16,
-    color: '#3C4043',
   },
   listContent: {
     paddingHorizontal: 16,
     paddingBottom: 16,
   },
   noteCard: {
-    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     padding: 16,
     marginBottom: 16,
+    borderWidth: 1,
     elevation: 2,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
@@ -168,7 +250,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 8,
     borderBottomWidth: 1,
-    borderBottomColor: '#F1F3F4',
     paddingBottom: 8,
   },
   actionButtons: {
@@ -179,11 +260,9 @@ const styles = StyleSheet.create({
   },
   noteTimestamp: {
     fontSize: 12,
-    color: '#5F6368',
   },
   noteText: {
     fontSize: 16,
-    color: '#3C4043',
     lineHeight: 22,
   },
   emptyContainer: {
@@ -195,7 +274,6 @@ const styles = StyleSheet.create({
   emptyText: {
     marginTop: 16,
     fontSize: 16,
-    color: '#9AA0A6',
     textAlign: 'center',
   },
 });

@@ -1,23 +1,30 @@
-# SUDE: Smart User-Driven Engine 🏋️‍♀️
+# 🏋️‍♀️ SUDE V2: Smart User-Driven Engine
 **Geliştirici:** Sudeyazicii | **Okul:** Samsun Üniversitesi | **Öğrenci No:** 231118071
 
 ## 🎯 Proje Özeti
-SUDE, Karpathy autoresearch döngüsünü mobil geliştirmeye uyarlayan, sesli komutla çalışan ve internetten canlı bilgi toplayan akıllı bir mobil asistandır.
+SUDE, Karpathy autoresearch döngüsünü mobil geliştirmeye uyarlayan, sesli komutla çalışan ve internetten canlı bilgi toplayan akıllı bir mobil asistandır. Uygulama tamamen **Server-Driven UI (SDUI)** mimarisiyle inşa edilmiştir.
 
-## 📊 Ağırlık Listesi (Total: 165 kg)
+## 📊 Roadmap & Ağırlık Listesi (Total: 195 kg 🏆)
 
-| Kategori | Özellik | Ağırlık |
-| :--- | :--- | :--- |
-| **Boss Level** | Server-Driven UI (JSON Engine) | 30 kg |
-| **Heavy Lift** | Serper API Web Search | 25 kg |
-| **Heavy Lift** | Native Voice-to-Text | 20 kg |
-| **Heavy Lift** | AsyncStorage (Persistence) | 20 kg |
-| **Working Set** | Multi-screen (Tab) Navigation | 15 kg |
-| **Warm-up** | Dynamic List & Custom Components | 30 kg |
-| **Bonus** | Voice Command Research (Special Move) | 5 kg |
+| Seviye | Özellik | Ağırlık | Durum |
+| :--- | :--- | :--- | :--- |
+| 🟣 **Boss Level** | **Server-Driven UI (SDUI Engine)**: Tüm UI JSON üzerinden akar. | 30 kg | ✅ |
+| 🟣 **Boss Level** | **Documentation Generator**: Otomatik Teknik Rapor oluşturma. | 25 kg | ✅ |
+| 🔴 **Heavy Lift** | **Search & Filter Logic**: Notlar ve raporlarda anlık filtreleme. | 20 kg | ✅ |
+| 🔴 **Heavy Lift** | **Voice Input (STT)**: Mikrofon ile sesli mesaj yazma. | 20 kg | ✅ |
+| 🔴 **Heavy Lift** | **Serper API Call**: Canlı web verisi ve arama sonuçları. | 25 kg | ✅ |
+| 🔴 **Heavy Lift** | **Local Storage (Persistence)**: AsyncStorage ile veri kalıcılığı. | 20 kg | ✅ |
+| 🟡 **Working Set** | **Dark Mode Toggle**: Güneş/Ay ikonu ile anlık tema geçişi. | 15 kg | ✅ |
+| 🟡 **Working Set** | **Delete & Confirmation**: Şık modal ile güvenli silme akışı. | 10 kg | ✅ |
+| 🟡 **Working Set** | **Tab Navigation**: Sohbet, Notlarım ve Raporlar sekmeleri. | 15 kg | ✅ |
+| 🟢 **Warm-Up** | **Branding & UI Schema**: Midnight Blue kimlik ve SDUI Identity. | 10 kg | ✅ |
+| 🟢 **Warm-Up** | **ResultCard Component**: Dinamik arama kartları kullanımı. | 5 kg | ✅ |
+
+### 🏆 Toplam Kaldırılan Yük: 195 kg (Super Heavyweight)
 
 ## 🔁 İterasyon Günlüğü
-1. **Lift 1:** Stitch UI tasarımı SDUI motoruna entegre edildi. Tasarım JSON üzerinden akmaya başladı. (15 dk)
-2. **Lift 2:** Serper API entegrasyonu ile asistanın internetten canlı veri (hava durumu, haber, mesafe) çekmesi sağlandı. (15 dk)
-3. **Lift 3:** Native Voice-to-Text kütüphanesi bağlandı, mikrofon aktif edildi. (15 dk)
-4. **Lift 4:** AsyncStorage kullanılarak "Notlarım" ekranı yapıldı, bilgilerin kalıcılığı sağlandı. (15 dk)
+1. **İterasyon 1:** SDUI motoru kuruldu. `ui-schema.json` merkezi kimlik haline getirildi.
+2. **İterasyon 2:** Sesli komut ve Serper API ile asistanın yetenekleri artırıldı.
+3. **İterasyon 3:** Karanlık mod ve kişiselleştirilmiş tema (Midnight Blue) entegre edildi.
+4. **İterasyon 4:** "Notlarım" ve "Raporlar" ekranları ile veri yönetimi ve dokümantasyon otomatize edildi.
+5. **İterasyon 5:** Silme onay modalları ve structured `ResultCard` ile profesyonel cila (polish) atıldı.

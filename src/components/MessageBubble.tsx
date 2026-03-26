@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Alert } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '@expo/vector-icons';
+import { useTheme } from '../context/ThemeContext';
 
 interface MessageBubbleProps {
   text: string;
@@ -12,6 +13,7 @@ interface MessageBubbleProps {
 
 const MessageBubble: React.FC<MessageBubbleProps> = ({ text, sender, timestamp, canSave }) => {
   const isUser = sender === 'user';
+  const { colors, theme } = useTheme();
 
   const handleSave = async () => {
     try {
@@ -38,11 +40,18 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({ text, sender, timestamp, 
     ]}>
       <View style={[
         styles.bubble, 
-        isUser ? styles.userBubble : styles.systemBubble
+        isUser 
+          ? { backgroundColor: colors.primary, borderBottomRightRadius: 2 } 
+          : { 
+              backgroundColor: theme === 'light' ? colors.surface : colors.surface + 'CC', 
+              borderBottomLeftRadius: 2, 
+              borderWidth: 1, 
+              borderColor: theme === 'light' ? colors.border : 'rgba(255,255,255,0.1)' 
+            }
       ]}>
         <Text style={[
           styles.text, 
-          isUser ? styles.userText : styles.systemText
+          isUser ? { color: '#FFFFFF' } : { color: colors.text }
         ]}>
           {text}
         </Text>
@@ -50,14 +59,14 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({ text, sender, timestamp, 
           {timestamp && (
             <Text style={[
               styles.timestamp, 
-              isUser ? styles.userTimestamp : styles.systemTimestamp
+              isUser ? { color: 'rgba(255,255,255,0.7)' } : { color: colors.textSecondary }
             ]}>
               {timestamp}
             </Text>
           )}
           {canSave && !isUser && (
-            <TouchableOpacity onPress={handleSave} style={styles.saveButton}>
-              <Text style={styles.saveText}>💾 Kaydet</Text>
+            <TouchableOpacity onPress={handleSave} style={[styles.saveButton, { backgroundColor: theme === 'light' ? '#E8F0FE' : 'rgba(255,255,255,0.05)' }]}>
+              <Text style={[styles.saveText, { color: colors.primary }]}>💾 Kaydet</Text>
             </TouchableOpacity>
           )}
         </View>
@@ -83,25 +92,9 @@ const styles = StyleSheet.create({
     padding: 12,
     borderRadius: 15,
   },
-  userBubble: {
-    backgroundColor: '#1A73E8',
-    borderBottomRightRadius: 2,
-  },
-  systemBubble: {
-    backgroundColor: '#F1F3F4',
-    borderBottomLeftRadius: 2,
-    borderWidth: 1,
-    borderColor: '#E8EAED',
-  },
   text: {
     fontSize: 16,
     lineHeight: 22,
-  },
-  userText: {
-    color: '#FFFFFF',
-  },
-  systemText: {
-    color: '#3C4043',
   },
   footer: {
     flexDirection: 'row',
@@ -112,26 +105,17 @@ const styles = StyleSheet.create({
   timestamp: {
     fontSize: 11,
   },
-  userTimestamp: {
-    color: 'rgba(255,255,255,0.7)',
-  },
-  systemTimestamp: {
-    color: '#70757A',
-  },
   saveButton: {
     flexDirection: 'row',
     alignItems: 'center',
     marginLeft: 10,
-    backgroundColor: '#E8F0FE',
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 12,
   },
   saveText: {
     fontSize: 11,
-    color: '#1A73E8',
     fontWeight: 'bold',
-    marginLeft: 4,
   },
 });
 

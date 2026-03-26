@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, StyleSheet, ScrollView } from 'react-native';
 import { ComponentRegistry } from './component-registry';
+import { useTheme } from '../context/ThemeContext';
 
 interface SDUIComponent {
   type: string;
@@ -25,8 +26,10 @@ interface SDUIRendererProps {
 }
 
 const SDUIRenderer: React.FC<SDUIRendererProps> = ({ schema, onSend, voiceProps }) => {
+  const { colors } = useTheme();
+  
   return (
-    <View style={[styles.container, { backgroundColor: schema.theme?.backgroundColor || '#F5F5F5' }]}>
+    <View style={[styles.container, { backgroundColor: colors.background }]}>
       {schema.layout.map((component, index) => {
         const Component = ComponentRegistry[component.type];
         if (!Component) {

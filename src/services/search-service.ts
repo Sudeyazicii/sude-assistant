@@ -8,7 +8,12 @@ export interface SerperResult {
   snippet: string;
 }
 
-export const performSearch = async (query: string): Promise<string> => {
+export interface SearchResponse {
+  text: string;
+  results?: SerperResult[];
+}
+
+export const performSearch = async (query: string): Promise<SearchResponse> => {
   console.log(`[Serper] Searching for: ${query}`);
 
   try {
@@ -20,8 +25,8 @@ export const performSearch = async (query: string): Promise<string> => {
       },
       body: JSON.stringify({
         q: query,
-        gl: "tr", // Türkiye öncelikli
-        hl: "tr", // Türkçe dil öncelikli
+        gl: "tr",
+        hl: "tr",
       }),
     });
 
@@ -33,20 +38,15 @@ export const performSearch = async (query: string): Promise<string> => {
     const organicResults: SerperResult[] = data.organic || [];
 
     if (organicResults.length === 0) {
-      return "Üzgünüm, bu konuda herhangi bir sonuç bulamadım.";
+      return { text: "Üzgünüm, bu konuda herhangi bir sonuç bulamadım." };
     }
 
-    // İlk 3 sonucu al ve özetle
-    const summary = organicResults
-      .slice(0, 3)
-      .map((res, index) => `${index + 1}. ${res.title}: ${res.snippet}`)
-      .join("\n\n");
-
-    // NOT: Burada normalde bir LLM (Gemini/OpenAI) çağrısı ile çeviri ve özetleme yapılır.
-    // Kullanıcı talebi üzerine, arama sonuçlarını doğrudan ve doğal bir akışla sunuyoruz.
-    return `Yaptığım araştırmaya göre ulaştığım sonuçlar:\n\n${summary}`;
+    return {
+      text: "Yaptığım araştırmaya göre ulaştığım bazı sonuçlar aşağıdadır:",
+      results: organicResults.slice(0, 3), // Pass top 3 structured results
+    };
   } catch (error) {
     console.error("Serper API Error:", error);
-    throw new Error("Sistemsel bir hata nedeniyle internete erişemiyorum.");
+    return { text: "Sistemsel bir hata nedeniyle internete erişemiyorum." };
   }
 };
