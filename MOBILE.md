@@ -1,5 +1,5 @@
 # 🏋️‍♀️ SUDE V2: Smart User-Driven Engine
-**Geliştirici:** Sudeyazicii | **Okul:** Samsun Üniversitesi | **Öğrenci No:** 231118071
+**Geliştirici:** Sudenur Yazıcı 
 
 ## 🎯 Proje Özeti
 SUDE, Karpathy autoresearch döngüsünü mobil geliştirmeye uyarlayan, sesli komutla çalışan ve internetten canlı bilgi toplayan akıllı bir mobil asistandır. Uygulama tamamen **Server-Driven UI (SDUI)** mimarisiyle inşa edilmiştir.
