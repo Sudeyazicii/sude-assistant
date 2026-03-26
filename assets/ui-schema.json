@@ -1,0 +1,40 @@
+{
+  "screen": "SUDE Chat Ana Ekranı",
+  "theme": {
+    "primaryColor": "#1A73E8",
+    "backgroundColor": "#F8F9FA",
+    "textColor": "#202124"
+  },
+  "layout": [
+    {
+      "type": "Header",
+      "props": {
+        "title": "SUDE Asistan",
+        "showBackButton": true,
+        "backgroundColor": "#1A73E8",
+        "textColor": "#FFFFFF"
+      }
+    },
+    {
+      "type": "MessageList",
+      "props": {
+        "messages": [
+          {
+            "id": "1",
+            "text": "Merhaba! Ben SUDE, senin akıllı mobil asistanınım. Bugün sana nasıl yardımcı olabilirim?",
+            "sender": "system",
+            "timestamp": "11:35 AM"
+          }
+        ]
+      }
+    },
+    {
+      "type": "InputBar",
+      "props": {
+        "placeholder": "Bir mesaj yazın...",
+        "buttonLabel": "Gönder",
+        "backgroundColor": "#FFFFFF"
+      }
+    }
+  ]
+}
