@@ -26,15 +26,6 @@ Uygulamanın tüm arayüzü merkezi bir JSON şeması (`ui-schema.json`) üzerin
 ### 🟡 Working Set: Midnight Dark Tema
 Göz yormayan **Midnight Blue (#2c3e50)** ana rengi ve yüksek kontrastlı karanlık mod desteği ile premium bir kullanıcı deneyimi sunar.
 
----
-
-## 📸 Uygulama Görselleri
-
-| Sohbet & Arama | Notlarım & Raporlama | Karanlık Mod |
-| :---: | :---: | :---: |
-| ![Sohbet](file:///C:/Users/PC/.gemini/antigravity/brain/9d949e5a-d4b4-4e2f-8fc0-d5bfa43fc0bc/v4_result_cards_check_1774551216418.png) | ![Raporlar](file:///C:/Users/PC/.gemini/antigravity/brain/9d949e5a-d4b4-4e2f-8fc0-d5bfa43fc0bc/v4_notes_button_check_1774551230720.png) | ![Dark Mode](file:///C:/Users/PC/.gemini/antigravity/brain/9d949e5a-d4b4-4e2f-8fc0-d5bfa43fc0bc/v4_branding_check_1774551174549.png) |
-
----
 
 ## 🛠️ Kurulum
 
