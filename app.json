@@ -35,15 +35,15 @@
         "expo-build-properties",
         {
           "android": {
-            "compileSdkVersion": 35,
-            "targetSdkVersion": 35,
+            "compileSdkVersion": 36,
+            "targetSdkVersion": 36,
             "buildToolsVersion": "35.0.0",
             "useAndroidX": true,
             "enableJetifier": true,
-              "extraMavenRepos": [
-                "https://www.jitpack.io",
-                "../../local_repo"
-              ]
+            "extraMavenRepos": [
+              "https://www.jitpack.io",
+              "./local_repo"
+            ]
           }
         }
       ],
