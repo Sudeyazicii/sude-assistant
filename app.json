@@ -15,18 +15,38 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.sudeyazicii.sudeassistant.v2",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "compileSdkVersion": 35,
+            "targetSdkVersion": 35,
+            "buildToolsVersion": "35.0.0",
+            "useAndroidX": true,
+            "enableJetifier": true,
+              "extraMavenRepos": [
+                "https://www.jitpack.io",
+                "./local_repo"
+              ]
+          }
+        }
+      ],
       [
         "@react-native-voice/voice",
         {
@@ -34,6 +54,12 @@
           "speechRecognitionPermission": "SUDE V2'nin ses tanıma özelliğini kullanması için izin verin."
         }
       ]
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "ed9c1e05-42fc-435d-b30f-ecf7f2da0c39"
+      }
+    },
+    "owner": "sudey"
   }
 }
