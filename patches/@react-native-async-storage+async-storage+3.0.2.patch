@@ -1,0 +1,11 @@
+diff --git a/node_modules/@react-native-async-storage/async-storage/android/build.gradle b/node_modules/@react-native-async-storage/async-storage/android/build.gradle
+index 1e2c1a8..2f5d303 100644
+--- a/node_modules/@react-native-async-storage/async-storage/android/build.gradle
++++ b/node_modules/@react-native-async-storage/async-storage/android/build.gradle
+@@ -80,5 +80,6 @@
+ repositories {
+     mavenCentral()
+     google()
++    maven { url "${rootProject.projectDir}/../local_repo" }
+ }
+ 

@@ -42,7 +42,7 @@
             "enableJetifier": true,
               "extraMavenRepos": [
                 "https://www.jitpack.io",
-                "./local_repo"
+                "../../local_repo"
               ]
           }
         }
