@@ -5,6 +5,13 @@
 [![React Native](https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactnative.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
+## 📲 İndir (APK)
+Uygulamanın en güncel Android versiyonunu (APK) aşağıdaki bağlantıdan indirebilirsiniz:
+
+🚀 **[SUDE V2 - En Güncel Build (Expo)](https://expo.dev/accounts/sudey/projects/sude-assistant/builds/876a814c-6aba-4020-919a-ef74462fdd69)**
+
+---
+
 ## 🎯 Proje Özeti
 SUDE V2, Karpathy'nin "Ar-Ge döngüsü" vizyonunu mobil platforma taşıyan, tamamen **Server-Driven UI (SDUI)** mimarisiyle geliştirilmiş akıllı bir mobil asistandır. Kullanıcıların sesli komutlarla internetten canlı veri toplamasını, notlar almasını ve bu notlardan otomatik teknik raporlar üretmesini sağlar.
 
